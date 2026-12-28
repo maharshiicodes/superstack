@@ -1,0 +1,349 @@
+/* The product's look over the Stageshow kit. Unlayered, so it wins over the
+   kit's own layer. The stage is clear: the fog is the ground. */
+.od {
+  margin-inline: auto;
+}
+
+.od .ss-stage {
+  --ss-font: var(--font-host-grotesk), system-ui, sans-serif;
+  --ss-canvas: #f3f7fa;
+  --ss-surface: #fff;
+  --ss-chrome: #fff;
+  --ss-line: #e3eaf0;
+  --ss-text: #56687a;
+  --ss-text-strong: #0c1b2a;
+  --ss-text-faint: #6d7e8e;
+  --ss-icon: #56687a;
+  overflow: hidden;
+  font-family: var(--ss-font);
+}
+
+.od .od-window {
+  position: absolute;
+  top: 24px;
+  left: 40px;
+  width: 1120px;
+  height: 680px;
+  border-radius: 16px;
+  background: var(--ss-surface);
+  box-shadow:
+    0 0 0 1px rgb(12 27 42 / 0.08),
+    0 30px 60px -20px rgb(12 45 72 / 0.35),
+    0 12px 24px -12px rgb(12 45 72 / 0.2);
+}
+
+.od .ss-stage[data-layout="compact"] .od-window {
+  top: 16px;
+  left: 16px;
+  width: 358px;
+  height: 460px;
+  /* The gutter is 16px here, so the shadow has to fit inside it */
+  box-shadow:
+    0 0 0 1px rgb(12 27 42 / 0.08),
+    0 4px 14px -2px rgb(12 45 72 / 0.18);
+}
+
+.od .od-window .ss-window__bar {
+  height: 52px;
+  gap: 12px;
+}
+
+.od [data-layout="wide"] .od-window .ss-window__bar {
+  padding: 0 12px 0 20px;
+}
+
+.od-title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ss-text-strong);
+  white-space: nowrap;
+}
+
+.od [data-layout="compact"] .od-title {
+  margin-left: 6px;
+  font-size: 14px;
+}
+
+.od-base {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--ss-text);
+}
+
+.od .od-merge[data-variant="primary"] {
+  background: var(--color-ink);
+  color: #fff;
+}
+
+.od .od-merge[data-waiting] {
+  color: var(--ss-text-faint);
+}
+
+/* ---- Sidebar ---- */
+
+.od-side {
+  display: grid;
+  gap: 22px;
+  padding: 10px 10px 0;
+}
+
+.od-side__label {
+  padding: 0 10px 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ss-text-faint);
+}
+
+.od-nav {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--ss-text);
+  white-space: nowrap;
+}
+
+.od-nav svg {
+  flex: none;
+}
+
+.od-nav[data-active] {
+  background: #e2ebf2;
+  font-weight: 500;
+  color: var(--ss-text-strong);
+}
+
+/* ---- Work ---- */
+
+.od-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 404px;
+  height: 100%;
+}
+
+.od [data-layout="compact"] .od-main {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.od-work {
+  padding: 18px 12px 0;
+}
+
+.od-summary {
+  padding: 0 8px 16px;
+}
+
+.od-summary__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.od-summary__title {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--ss-text-strong);
+}
+
+.od [data-layout="compact"] .od-summary__title {
+  font-size: 17px;
+}
+
+.od-summary__count {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ss-text);
+  white-space: nowrap;
+}
+
+.od-summary .ss-meter {
+  display: block;
+  width: 100%;
+}
+
+.od-lanes {
+  display: grid;
+  gap: 2px;
+}
+
+.od-lane {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto 18px;
+  align-items: center;
+  column-gap: 12px;
+  height: 62px;
+  padding: 0 12px 0 8px;
+  border-radius: 12px;
+  transition: background-color 150ms ease;
+}
+
+.od [data-layout="compact"] .od-lane {
+  height: 54px;
+}
+
+.od-lane[data-hover] {
+  background: #f6f9fb;
+}
+
+.od-lane[data-open] {
+  background: #eef4f8;
+}
+
+.od-tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(12 27 42 / 0.09);
+}
+
+.od-tile img {
+  width: 19px;
+  height: 19px;
+  object-fit: contain;
+}
+
+.od-lane__words,
+.od-lane__state {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.od-lane__title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ss-text-strong);
+  white-space: nowrap;
+}
+
+.od-lane__meta,
+.od-lane__status,
+.od-lane__diff {
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--ss-text);
+  white-space: nowrap;
+}
+
+.od-lane__state {
+  justify-items: end;
+}
+
+/* The color follows the word: it turns as the new one rolls in */
+.od-lane__status {
+  transition: color 200ms ease 160ms;
+}
+
+.od-lane__status[data-ready] {
+  font-weight: 500;
+  color: var(--ss-success-text);
+}
+
+.od-lane__diff {
+  display: flex;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.od-lane__diff[data-show] {
+  opacity: 1;
+}
+
+.od-add {
+  color: var(--ss-success-text);
+}
+
+.od-del {
+  color: var(--ss-danger-text);
+}
+
+.od-brief {
+  margin: 18px 8px 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--ss-line);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ss-text);
+}
+
+.od-brief__label {
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 500;
+  color: var(--ss-text-strong);
+}
+
+.od .od-brief p {
+  margin: 0;
+}
+
+/* ---- Diff ---- */
+
+.od-diff {
+  display: grid;
+  border-left: 1px solid var(--ss-line);
+  background: #fbfcfd;
+}
+
+/* Both files share one cell; the old one is gone before the new one shows */
+.od-file {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.od-file[data-on] {
+  opacity: 1;
+  transition: opacity 220ms ease 120ms;
+}
+
+.od-file__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 16px;
+}
+
+.od-file__head .od-tile {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+}
+
+.od-file__head .od-tile img {
+  width: 14px;
+  height: 14px;
+}
+
+.od-file__path {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ss-text-strong);
+}
+
+.od .ss-code {
+  --ss-code-key: #1f5f99;
+  --ss-code-fn: #0c1b2a;
+  --ss-code-str: #27703f;
+  --ss-code-num: #a8401f;
+  font: 12px/21px var(--font-geist-mono), ui-monospace, monospace;
+}
