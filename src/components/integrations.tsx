@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { swap } from "./swap";
+import { swapSoft } from "./swap";
 
 // Draft list: keep only the tools Superstack really connects to
 const SLOTS = [
@@ -20,7 +20,8 @@ const TURNS = [0, 3, 1, 4, 2, 5];
 export function Integrations() {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { amount: 0.4 });
-  const running = !useReducedMotion() && inView;
+  const [hovered, setHovered] = useState(false);
+  const running = !useReducedMotion() && inView && !hovered;
   const [step, setStep] = useState(0);
 
   useEffect(() => {
@@ -39,17 +40,21 @@ export function Integrations() {
           <li key={name}>{name}</li>
         ))}
       </ul>
-      <div aria-hidden className="mt-8 grid grid-cols-2 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
+      <div
+        aria-hidden
+        onPointerEnter={(e) => setHovered(e.pointerType === "mouse")}
+        onPointerLeave={() => setHovered(false)}
+        className="mt-8 grid grid-cols-2 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
         {SLOTS.map((names, slot) => {
           const swaps = Math.floor((step + TURNS.length - 1 - TURNS.indexOf(slot)) / TURNS.length);
           const name = names[swaps % names.length];
           return (
-            <div key={slot} className="relative h-9">
+            <div key={slot} className="relative h-9 perspective-[500px]">
               <AnimatePresence initial={false}>
                 <motion.div
                   key={name}
-                  {...swap}
-                  className="absolute inset-0 flex items-center justify-center gap-2.5 text-[22px] font-semibold tracking-[-0.02em]"
+                  {...swapSoft}
+                  className="absolute inset-0 flex items-center justify-center gap-2.5 text-[22px] will-change-[transform,filter] font-semibold tracking-[-0.02em]"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element -- tiny local SVG */}
                   <img src={`/logos/${name.toLowerCase()}.svg`} alt="" className="size-7 shrink-0 object-contain" />
